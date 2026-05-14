@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Expense Tracker</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 40px;
+  background: #f0f8ff;
+}
+
+.container {
+  width: 320px;
+  margin: auto;
+  border-radius: 10px;
+  padding: 20px;
+  background: white;
+  box-shadow: 0 0 10px gray;
+}
+
+input {
+  margin: 8px;
+  padding: 8px;
+  width: 80%;
+}
+
+button {
+  margin: 8px;
+  padding: 8px 12px;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+li {
+  background: #eee;
+  margin: 5px;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.deleteBtn {
+  background: red;
+  margin-left: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<h2>💰 Expense Tracker</h2>
+
+<input type="text" id="item" placeholder="Item"><br>
+<input type="number" id="amount" placeholder="Amount"><br>
+
+<button onclick="addExpense()">Add Expense</button>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<ul id="list"></ul>
+</div>
+
+<script>
+var total = 0;
+
+function addExpense() {
+  var item = document.getElementById("item").value;
+  var amount = parseInt(document.getElementById("amount").value);
+
+  if (!item || !amount) {
+    alert("Enter valid details");
+    return;
+  }
+
+  total = total + amount;
+  document.getElementById("total").innerHTML = total;
+
+  var li = document.createElement("li");
+  li.innerHTML = item + " - ₹" + amount;
+
+  var btn = document.createElement("button");
+  btn.innerHTML = "Delete";
+  btn.className = "deleteBtn";
+
+  btn.onclick = function() {
+    total = total - amount;
+    document.getElementById("total").innerHTML = total;
+    li.remove();
+  };
+
+  li.appendChild(btn);
+  document.getElementById("list").appendChild(li);
+
+  document.getElementById("item").value = "";
+  document.getElementById("amount").value = "";
+}
+</script>
+
+</body>
+</html>
